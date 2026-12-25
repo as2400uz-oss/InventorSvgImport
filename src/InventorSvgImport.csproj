@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableComHosting>true</EnableComHosting>
+    <Version>0.1.0</Version>
+    <InventorYear Condition="'$(InventorYear)' == ''">2026</InventorYear>
+    <InventorRoot Condition="'$(InventorRoot)' == ''">$(ProgramFiles)\Autodesk\Inventor $(InventorYear)</InventorRoot>
+    <InventorInterop Condition="'$(InventorInterop)' == ''">$(InventorRoot)\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll</InventorInterop>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autodesk.Inventor.Interop">
+      <HintPath>$(InventorInterop)</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+    <None Update="InventorSvgImport.addin" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+  <Target Name="CheckInventorInterop" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(InventorInterop)')" Text="Inventor Interop missing: $(InventorInterop). Pass -p:InventorInterop=path-to-dll."/>
+  </Target>
+</Project>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+  <ClassId>{E8362DCA-4C5F-4BCC-9D50-A22C4D211FE9}</ClassId>
+  <ClientId>{E8362DCA-4C5F-4BCC-9D50-A22C4D211FE9}</ClientId>
+  <DisplayName>SVG Sketch Import</DisplayName>
+  <Description>Import SVG curves into a 2D part sketch.</Description>
+  <Assembly>InventorSvgImport.dll</Assembly>
+  <OSType>Win64</OSType>
+  <LoadAutomatically>1</LoadAutomatically>
+  <LoadBehavior>1</LoadBehavior>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+  <SupportedSoftwareVersionGreaterThan>29..</SupportedSoftwareVersionGreaterThan>
+  <DataVersion>1</DataVersion>
+  <UserInterfaceVersion>1</UserInterfaceVersion>
+</Addin>
