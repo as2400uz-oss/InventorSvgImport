@@ -1,36 +1,36 @@
-# InventorSvgImport — текущая точка продолжения
+# InventorSvgImport — current project handoff
 
-Дата: 2026-12-26. Базовая версия 0.1.0, ветка main при первоначальной публикации. Исходники соответствуют принятому прототипу; публикация добавляет документацию и лицензию MIT.
+Date: 2026-12-26. Baseline version 0.1.0, initially published on main. The source matches the accepted prototype; the initial publication adds documentation and an MIT license.
 
-## Принятые решения
+## Accepted decisions
 
-- Inventor 2026+, .NET 8/x64, прямая передача в 2D-эскиз без DXF и внешних зависимостей.
-- Прямые, окружности, дуги, эллипсы — нативные объекты; кубические Безье — фиксированные NURBS. Квадратичные Безье повышаются до кубических.
-- Масштаб при импорте: 100% по умолчанию, 96 dpi для SVG без физических единиц; пользователь может менять процент. Геометрия создаётся одной транзакцией.
-- В первой проверке панель SVG отсутствовала из-за блокировки надстройки Inventor. После снятия блокировки именно этой надстройки команда заработала. Перерегистрация панели не потребовалась.
-- Исходные материалы пользователя и скриншоты не публикуются. Синтетический samples/primitives.svg включён.
+- Inventor 2026+, .NET 8/x64, direct import into a 2D sketch without DXF conversion or external dependencies.
+- Lines, circles, arcs, and ellipses are native entities; cubic Bézier curves are fixed NURBS. Quadratic Bézier curves are elevated to cubic.
+- Import scale: 100% by default, 96 dpi for SVG files without physical units; the user can change the percentage. Geometry is created in a single transaction.
+- During the first test, the SVG panel was missing because Inventor had blocked the add-in. After unblocking this specific add-in, the command worked. Re-registering the ribbon panel was unnecessary.
+- User-provided source materials and screenshots are not published. The synthetic samples/primitives.svg fixture is included.
 
-## Реальная приёмка
+## Real-world acceptance testing
 
-Inventor 2026, пользовательская проверка 2026-12-26.
+Inventor 2026, user testing on 2026-12-26.
 
-| Проверка | Результат |
+| Check | Result |
 | --- | --- |
-| Загрузка и кнопка Import SVG | PASS после снятия блокировки надстройки |
-| Импорт синтетических примитивов | PASS: прямые, окружности, эллипсы, дуги, Безье |
-| Контрольные размеры | PASS: сверены с размерами SVG по скриншоту |
-| Изменение масштаба | PASS, подтверждено пользователем |
-| Сложный замкнутый контур из 20 кубических Безье | PASS: визуально корректный импорт и выдавливание |
-| Выдавливание каждого из пяти замкнутых примитивов | Не проверено отдельно |
-| Ctrl+Z (один шаг отмены) | Не проверено |
-| Численная погрешность NURBS | Не измерялась отдельно |
-| Автономные checks/Checks.csproj | Не запущены в среде разработки: отсутствовал .NET SDK |
-| Inventor 2027 и последующие версии | Не проверены |
+| Add-in loading and Import SVG button | PASS after unblocking the add-in |
+| Import of synthetic primitives | PASS: lines, circles, ellipses, arcs, Bézier curves |
+| Reference dimensions | PASS: checked against SVG dimensions using a screenshot |
+| Scale adjustment | PASS, confirmed by the user |
+| Complex closed contour made up of 20 cubic Bézier curves | PASS: visually correct import and extrusion |
+| Extrusion of each of the five closed primitives | Not tested individually |
+| Ctrl+Z (single undo step) | Not tested |
+| Numerical NURBS error | Not measured separately |
+| Standalone checks/Checks.csproj | Not run in the development environment: .NET SDK was unavailable |
+| Inventor 2027 and later versions | Not tested |
 
-Сборка и функциональная проверка выполнены пользователем в Inventor 2026. Исходный код после принятия не менялся. Не заявлять, что все сценарии или все версии Inventor проверены.
+The user built and functionally tested the add-in in Inventor 2026. The source code has not changed since acceptance. Do not claim that every scenario or every Inventor version has been tested.
 
-## Следующий шаг
+## Next steps
 
-Базовая версия принята для публикации. При появлении нового требования или дефекта начать отдельную ветку от актуального SHA. При следующей функциональной приёмке, если это нужно для задачи, проверить оставшиеся сценарии (выдавливание пяти профилей и Undo). Не повторять без причины уже подтверждённый импорт и масштабирование.
+The baseline version was accepted for publication. For a new requirement or defect, start a separate branch from the current commit SHA. During the next functional acceptance test, if relevant to the task, verify the remaining scenarios (extrusion of five profiles and Undo). Do not repeat already confirmed import and scaling tests without a reason.
 
-Инструкции сборки, ограничения и команды проверок приведены в README.
+Build instructions, limitations, and verification commands are available in the README.
