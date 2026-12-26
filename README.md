@@ -28,7 +28,7 @@ Limitations in 0.1.0: only active part sketches (IPT) are supported. SVG text, i
 
 ## Build and installation for testing
 
-Inventor 2026 (or later) and the x64 .NET 8 SDK are required. Visual Studio is not required.
+The x64 .NET 8 SDK and version-matched Inventor Interop binaries are required for compilation. Inventor 2026 (or later) is required for functional testing. Visual Studio is not required.
 Run the following in PowerShell from the extracted project directory:
 
 ```powershell
@@ -47,6 +47,16 @@ Installation copies the built files to the dedicated directory `%APPDATA%\Autode
 On first launch, open the Add-In Manager and select **SVG Sketch Import**. If Inventor has blocked this specific add-in, verify the origin of its files before unblocking it, allow it to load, and enable automatic loading. An entry in the Add-In Manager alone does not mean that the DLL has loaded successfully. Open a part, enter a 2D sketch, and check for the SVG panel on the Sketch tab. There is no need to change global security settings.
 
 To uninstall, close Inventor and remove the directory specified above.
+
+### Build without Inventor installed
+
+Download the appropriate Interop binaries from the [official Autodesk download page](https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/1r0objlzvLJeSDzxNV8b87.html). Extract them outside the repository and specify the full path to the DLL:
+
+```powershell
+dotnet build .\src\InventorSvgImport.csproj -c Release -o .\out "-p:InventorInterop=C:\SDK\Autodesk.Inventor.Interop.dll"
+```
+
+Adjust the example path to your local installation. Do not redistribute Autodesk binaries with the add-in. Compilation without Inventor installed still requires verification; functional testing requires Inventor.
 
 ## Acceptance testing
 
