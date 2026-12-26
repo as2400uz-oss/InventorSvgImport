@@ -10,11 +10,17 @@ General development rules: [AI-Development-Playbook, development v1.1](https://g
 - Do not expand the task scope unnecessarily. Do not change Inventor's global security settings to load the add-in.
 - Update HANDOFF after substantial changes to the project state; do not duplicate the general development rules in full in public documents.
 
+## Build environment
+
+- Download the version-matched Inventor Interop binaries from the [official Autodesk download page](https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/1r0objlzvLJeSDzxNV8b87.html). Keep them outside the repository and release packages.
+- On win-target, the local SDK binaries directory is `C:\Autodesk\SDK Binaries\`. Locate the required version of `Autodesk.Inventor.Interop.dll` there and pass its full path using the MSBuild property `-p:InventorInterop=<path-to-dll>`. Do not hardcode this machine-specific path in source code or build scripts.
+- A full Inventor installation is needed for functional testing, not for compilation with the appropriate Interop binaries. Verify the actual build before reporting success.
+
 ## Release publication gate
 
 Before publishing any release, inspect the actual final distribution package, including the contents of any nested archives and bundled dependencies. The release must not contain proprietary Autodesk libraries or SDK components, including `Autodesk.Inventor.Interop.dll`, other Autodesk DLLs or executables, SDK files, or embedded copies of proprietary Autodesk components.
 
-- Keep Autodesk API references as build-time dependencies supplied by the user's licensed Inventor installation; do not redistribute those dependencies.
+- Keep Autodesk API references as build-time dependencies obtained from the official Autodesk Interop download or a licensed Inventor installation; do not redistribute those dependencies.
 - Verify the final package against an explicit list of permitted release files. Review dependency and embedded-resource metadata where applicable; checking project settings alone is insufficient.
 - Record the inspected package's filename, contents, SHA-256 checksum, and verification result. If the contents or provenance of any component cannot be verified, stop publication until the issue is resolved.
 - Publish only after the release package passes this check.
